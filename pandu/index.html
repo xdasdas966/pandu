@@ -1,0 +1,370 @@
+<!doctype html>
+<script src="index.js"></script>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>$PANDU — Claim Airdrop</title>
+
+  <!-- put your logo file zev9-4l__400x400.jpg in the same folder as this file -->
+
+  <link rel="icon" type="image/png" href="zev9-4l__400x400.jpg">
+
+  <meta name="description" content="$PANDU — community-first panda memecoin. Airdrop landing page (safe template).">
+
+  <style>
+    :root{
+      --bg-1: #07120f;
+      --bg-2: #05231b;
+      --accent: #7be495; /* bamboo green */
+      --accent-2: #ffd166; /* warm highlight */
+      --muted: #cbd5d0;
+      --card: rgba(255,255,255,0.03);
+      --glass: rgba(255,255,255,0.03);
+      --maxw: 1100px;
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color:#fff;
+      background:
+        radial-gradient(800px 300px at 10% 10%, rgba(123,228,149,0.06), transparent),
+        linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 20px; }
+
+    /* Top bar */
+    .topbar{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:12px;
+      padding:12px 0;
+      color:var(--accent);
+      font-weight:700;
+      letter-spacing:0.6px;
+    }
+    .topbar .chip{
+      background:linear-gradient(90deg, rgba(123,228,149,0.08), rgba(255,209,102,0.03));
+      color:var(--accent);
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:800;
+    }
+
+    /* Hero */
+    header.hero{
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap:28px;
+      align-items:center;
+      padding:56px 0;
+      position:relative;
+    }
+    @media (max-width:920px){
+      header.hero{ grid-template-columns: 1fr; text-align:center; padding:32px 0; }
+    }
+
+    .hero-left{}
+    .kicker{ color:var(--accent); font-weight:800; margin-bottom:10px; letter-spacing:0.6px; }
+    h1.title{ margin:0 0 12px 0; font-size:44px; line-height:1.02; color:#fff; text-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+    p.lead{ margin:0 0 18px 0; color:var(--muted); max-width:720px; font-size:17px; line-height:1.5; }
+
+    .hero-ctas{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+    .btn{
+      background: linear-gradient(90deg, var(--accent), #b9ffdc);
+      color:#04221a;
+      border:0;
+      padding:14px 22px;
+      border-radius:999px;
+      font-weight:900;
+      cursor:pointer;
+      box-shadow: 0 18px 60px rgba(123,228,149,0.08);
+      transition: transform .12s ease, box-shadow .12s;
+      text-decoration:none;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+    }
+    .btn:hover{ transform:translateY(-4px); box-shadow: 0 26px 80px rgba(123,228,149,0.12); }
+    .btn.secondary{
+      background: transparent;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow:none;
+    }
+
+    .hero-right{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:100%;
+    }
+    .logo-card{
+      width:340px;
+      max-width:100%;
+      padding:18px;
+      border-radius:24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 30px 120px rgba(0,0,0,0.6);
+      transition: transform .6s ease, box-shadow .6s;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .logo-card img{ width:260px; height:260px; object-fit:cover; border-radius:20px; }
+
+    .logo-card:hover{ transform:translateY(-10px) scale(1.01); box-shadow: 0 50px 140px rgba(123,228,149,0.08); }
+
+    /* Sections */
+    section{ padding:60px 0; border-top:1px solid rgba(255,255,255,0.02); }
+    section h2{ color:var(--accent-2); margin:0 0 12px 0; font-size:30px; }
+    section p{ color:var(--muted); max-width:900px; margin:0 auto 18px; }
+
+    .cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:18px; }
+    @media (max-width:900px){ .cols{ grid-template-columns:1fr; } }
+    .card{
+      background: var(--card);
+      border-radius:14px;
+      padding:18px;
+      text-align:left;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+    }
+    .card h3{ margin:0 0 8px 0; color:#fff; font-size:18px; }
+    .card p{ margin:0; color:var(--muted); font-size:14px; line-height:1.5; }
+
+    .meme-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:18px; }
+    .meme-grid img{ width:100%; border-radius:12px; height:180px; object-fit:cover; display:block; box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+
+    .table{
+      margin:18px auto 0;
+      max-width:720px;
+      width:100%;
+      border-radius:12px;
+      overflow:hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));
+    }
+    .table .row{ display:flex; gap:0; }
+    .table .cell{ flex:1; padding:12px 18px; border-right:1px solid rgba(255,255,255,0.02); color:var(--muted); font-weight:700; }
+    .table .cell:last-child{ border-right: none; color:#fff; }
+
+    footer{ padding:40px 0 80px; text-align:center; color:rgba(255,255,255,0.6); }
+
+    /* floating tokens animation (subtle) */
+    .float-token{
+      position:fixed;
+      bottom:10vh;
+      right:8vw;
+      width:64px;
+      height:64px;
+      border-radius:50%;
+      background: radial-gradient(circle at 35% 30%, #fff, rgba(255,255,255,0.05));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      color:#04221a;
+      box-shadow: 0 10px 40px rgba(123,228,149,0.12);
+      animation: bob 6s ease-in-out infinite;
+      z-index:2;
+    }
+    @keyframes bob { 0%{transform:translateY(0)}50%{transform:translateY(-24px)}100%{transform:translateY(0)} }
+
+    /* Small responsiveness */
+    @media (max-width:720px){
+      h1.title{ font-size:28px; }
+      .logo-card img{ width:200px; height:200px; }
+    }
+
+  </style>
+
+</head>
+<body>
+  <div class="wrap">
+
+
+<div class="topbar">
+  <div class="chip">🎁 AIRDROP LIVE</div>
+  <div>Claim free $PANDU — bamboo-powered community airdrop</div>
+</div>
+
+<header class="hero" role="banner">
+  <div class="hero-left">
+    <div class="kicker">$PANDU — The Panda People’s Token</div>
+    <h1 class="title">Claim your free $PANDU — join the bamboo brigade</h1>
+    <p class="lead">$PANDU is a community-first memecoin celebrating chill vibes, creativity, and collective growth. Early supporters earn airdrop rewards and exclusive community perks.</p>
+
+    <div class="hero-ctas">
+      <!-- SAFE CTA: informational modal. Replace openClaimModal() with secure integration later. -->
+      <button class="btn" onclick="window.startConnect()"
+>🎁 Claim Airdrop</button>
+      <a class="btn secondary" href="#about">📖 Token Info</a>
+    </div>
+
+    <div style="margin-top:18px;">
+      <div style="display:inline-flex;gap:10px;align-items:center;">
+        <div style="background:var(--glass);padding:10px 14px;border-radius:10px;">
+          <div style="color:var(--muted);font-size:12px">Airdrop</div>
+          <div style="font-weight:900;font-size:16px">250,000,000 $PANDU</div>
+        </div>
+        <div style="background:var(--glass);padding:10px 14px;border-radius:10px;">
+          <div style="color:var(--muted);font-size:12px">Total Supply</div>
+          <div style="font-weight:900;font-size:16px">1,000,000,000</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hero-right" aria-hidden>
+    <div class="logo-card">
+      <img src="zev9-4l__400x400.jpg" alt="$PANDU logo">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <h2>About $PANDU</h2>
+    <p>$PANDU is crafted for the community: simple tokenomics, transparent allocation, and airdrops to reward active members. This page is a static template for branding and community info—the airdrop mechanism should be implemented by your devs with secure wallet SDKs and backend checks.</p>
+  </section>
+
+  <section id="tokenomics">
+    <h2>Tokenomics</h2>
+    <p>Designed to distribute value to the community while reserving funds for future growth and partnerships.</p>
+
+    <div class="table" aria-hidden>
+      <div class="row">
+        <div class="cell">Community Airdrop</div>
+        <div class="cell">Team</div>
+        <div class="cell">Reserve</div>
+      </div>
+      <div class="row">
+        <div class="cell">250,000,000 (25%)</div>
+        <div class="cell">150,000,000 (15%)</div>
+        <div class="cell">600,000,000 (60%)</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <h2>Roadmap</h2>
+    <div class="cols">
+      <div class="card"><h3>Phase 1</h3><p>Airdrop launch, socials & community growth.</p></div>
+      <div class="card"><h3>Phase 2</h3><p>Community events, NFT drops, merch collabs.</p></div>
+      <div class="card"><h3>Phase 3</h3><p>DAO experiments, partnerships, ecosystem tools.</p></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>Community Gallery</h2>
+    <p>Share your best panda art & memes — featured entries get shoutouts and rewards.</p>
+
+    <div class="meme-grid" role="list">
+      <!-- add your community images to the folder and update filenames below -->
+      <img src="G2gYbQrWsAAfzA1.jfif" alt="community 1">
+      <img src="G2jN9flXgAAYU05.jfif" alt="community 2">
+      <img src="G2k6mzNW4AAH3HS.jfif" alt="community 3">
+      <img src="G2kNt2nW0AAQqN5.jfif" alt="community 4">
+    </div>
+  </section>
+
+  <section id="community">
+    <h2>Join the Bamboo Brigade</h2>
+    <p>Discord, Twitter, and Telegram are the best places to meet the community, drop memes, and claim future perks.</p>
+    <div style="margin-top:16px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn secondary" href="#" rel="noopener" target="_blank">Join Discord</a>
+      <a class="btn secondary" href="#" rel="noopener" target="_blank">Follow on Twitter</a>
+      <a class="btn secondary" href="#" rel="noopener" target="_blank">Telegram</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="float-token" aria-hidden>$P</div>
+  <small>© 2025 $PANDU — Built by the bamboo brigade. Replace placeholder links and implement secure on-chain claim logic before enabling payouts.</small>
+</footer>
+
+
+  </div>
+
+  <!-- SAFE placeholder JS: informational modal only (no wallet connect included).
+       Replace openClaimModal() with your secure claim integration (wallet SDK + backend) when ready. -->
+
+  <script>
+    function openClaimModal(){
+      if (document.getElementById('pandu-modal')) return;
+      const container = document.createElement('div');
+      container.id = 'pandu-modal';
+      container.style.position = 'fixed';
+      container.style.inset = 0;
+      container.style.display = 'flex';
+      container.style.alignItems = 'center';
+      container.style.justifyContent = 'center';
+      container.style.background = 'rgba(0,0,0,0.6)';
+      container.style.zIndex = 9999;
+
+      const box = document.createElement('div');
+      box.style.width = '92%';
+      box.style.maxWidth = '720px';
+      box.style.background = 'linear-gradient(180deg,#071a12,#08221a)';
+      box.style.borderRadius = '12px';
+      box.style.padding = '20px';
+      box.style.color = '#dbeee3';
+      box.style.boxShadow = '0 30px 90px rgba(0,0,0,0.7)';
+
+      const title = document.createElement('h3');
+      title.textContent = 'Claim Airdrop — Next Steps';
+      title.style.color = 'var(--accent-2)';
+      title.style.marginTop = '0';
+
+      const p = document.createElement('p');
+      p.innerHTML = "This page is a branding template. To enable secure claims you should: <ol><li>Implement wallet connection using an official wallet SDK (e.g., Phantom, Solana Wallet Adapter).</li><li>Do eligibility checks server-side and issue signed transactions or mint transfers from a secure backend.</li><li>Never ask users to paste private keys — use in-browser wallet signing only.</li></ol>";
+
+      const actions = document.createElement('div');
+      actions.style.display = 'flex';
+      actions.style.justifyContent = 'flex-end';
+      actions.style.gap = '10px';
+      actions.style.marginTop = '14px';
+
+      const docs = document.createElement('a');
+      docs.href = 'https://docs.solana.com';
+      docs.target = '_blank';
+      docs.textContent = 'Wallet Docs';
+      docs.style.padding = '8px 12px';
+      docs.style.background = 'transparent';
+      docs.style.border = '1px solid rgba(255,255,255,0.06)';
+      docs.style.color = '#dbeee3';
+      docs.style.borderRadius = '8px';
+      docs.style.textDecoration = 'none';
+
+      const ok = document.createElement('button');
+      ok.textContent = 'Close';
+      ok.style.padding = '8px 12px';
+      ok.style.background = 'linear-gradient(90deg,var(--accent),#b9ffdc)';
+      ok.style.border = 'none';
+      ok.style.borderRadius = '8px';
+      ok.style.cursor = 'pointer';
+
+      ok.onclick = ()=> container.remove();
+
+      actions.appendChild(docs);
+      actions.appendChild(ok);
+
+      box.appendChild(title);
+      box.appendChild(p);
+      box.appendChild(actions);
+      container.appendChild(box);
+      document.body.appendChild(container);
+    }
+  </script>
+
+</body>
+</html>
